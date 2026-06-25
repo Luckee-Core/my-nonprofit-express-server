@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3011;
+const PORT = Number(process.env.PORT) || 3080;
 
 import { requireFormationApiSecretWhenConfigured, setupEarlyMiddleware } from './src/services/middleware';
 setupEarlyMiddleware(app);

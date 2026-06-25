@@ -2,6 +2,8 @@
 
 Express API for the local-first nonprofit formation wizard. User-provided Supabase + optional Anthropic for AI drafts.
 
+**Documentation:** [docs/README.md](./docs/README.md) — overview, architecture, comparisons, database, setup, AI flows.
+
 ## Quick start
 
 ```bash
@@ -17,7 +19,7 @@ Run SQL in your Supabase project (in order):
 2. `docs/formation-ai-prompts-v1.sql`
 3. `docs/supabase-error-log-schema.sql` (optional)
 
-Health: http://127.0.0.1:3011/api/health  
-Setup status: http://127.0.0.1:3011/api/setup/status
+Health: http://127.0.0.1:3080/api/health  
+Setup status: http://127.0.0.1:3080/api/setup/status
 
-Pair with **my-nonprofit-console** on port 3010. See `docs/wire-contract.md`.
+Pair with **my-nonprofit-console** on port 3081. See [docs/wire-contract.md](./wire-contract.md) and [docs/README.md](./README.md).

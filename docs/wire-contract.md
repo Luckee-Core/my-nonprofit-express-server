@@ -1,6 +1,8 @@
 # Express API — My Nonprofit Formation Wizard
 
-See **my-nonprofit-console/docs/wire-contract.md** for ports, env vars, and SQL runbook.
+See **my-nonprofit-console/docs/wire-contract.md** for ports, env vars, and the full web↔API seam.
+
+**Guides:** [docs/README.md](./README.md) — project overview, architecture, setup, database, AI.
 
 ## HTTP routes
 
