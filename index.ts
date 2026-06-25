@@ -4,26 +4,55 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 3011;
 
-// Early middleware setup
-import { setupEarlyMiddleware } from './src/services/middleware';
+import { requireFormationApiSecretWhenConfigured, setupEarlyMiddleware } from './src/services/middleware';
 setupEarlyMiddleware(app);
 
-// Health check routes
 import { createHealthRouter } from './src/services/health';
 app.use('/', createHealthRouter());
 app.use('/api/health', createHealthRouter());
 
-// Error handling middleware (must be after all routes)
+const protectedApi = requireFormationApiSecretWhenConfigured;
+
+import { createSetupRouter } from './src/services/setup/router';
+app.use('/api/setup', protectedApi, createSetupRouter());
+
+import { createFormationCasesRouter } from './src/services/formation-cases/router';
+app.use('/api/formation-cases', protectedApi, createFormationCasesRouter());
+
+import { createFormationChecklistRouter } from './src/services/formation-checklist/router';
+app.use('/api/formation-checklist', protectedApi, createFormationChecklistRouter());
+
+import { createFormationBoardRouter } from './src/services/formation-board/router';
+app.use('/api/formation-board', protectedApi, createFormationBoardRouter());
+
+import { createFormationDocumentsRouter } from './src/services/formation-documents/router';
+app.use('/api/formation-documents', protectedApi, createFormationDocumentsRouter());
+
+import { createFormationFilingsRouter } from './src/services/formation-filings/router';
+app.use('/api/formation-filings', protectedApi, createFormationFilingsRouter());
+
 import { setupErrorHandling } from './src/services/middleware';
 setupErrorHandling(app);
 
-// Start server
 import { startServer } from './src/services/server';
-startServer(app, {
-  port: PORT,
-  environment: process.env.NODE_ENV || 'development'
-});
+import { getManagedSupabaseClient } from './src/services/managed';
+
+void (async () => {
+  const supabase = getManagedSupabaseClient();
+  if (!supabase) {
+    console.error(
+      '❌ SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required — run docs/formation-postgres-schema.sql first.',
+    );
+    process.exit(1);
+  }
+  console.log('✅ Supabase configured (formation wizard)');
+  startServer(app, {
+    port: PORT,
+    environment: process.env.NODE_ENV || 'development',
+    host: process.env.HOST,
+  });
+})();
 
 export default app;

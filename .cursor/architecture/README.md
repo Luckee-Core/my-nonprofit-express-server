@@ -11,6 +11,8 @@ ADRs for **express-server-template** and apps created from it.
 5. [005 – Edge functions & Railway boundaries](./005-edge-functions-railway-only.md) — Edge → Railway only.
 6. [006 – Logging & error response standards](./006-logging-and-error-response-standards.md) — Emoji logging, response shape.
 7. [007 – Starter template layout](./007-starter-template-layout.md) — Shipped `src/services/` tree.
+8. [008 – Formation API and data layer](./008-formation-api-and-data-layer.md) — `/api/formation-*` routes and CRUD.
+9. [009 – Formation AI document generation](./009-formation-ai-document-generation.md) — Anthropic drafts and ledger.
 
 ## How to use
 
