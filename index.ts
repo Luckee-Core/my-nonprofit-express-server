@@ -33,6 +33,9 @@ app.use('/api/formation-documents', protectedApi, createFormationDocumentsRouter
 import { createFormationFilingsRouter } from './src/services/formation-filings/router';
 app.use('/api/formation-filings', protectedApi, createFormationFilingsRouter());
 
+import { createApiDocsRouter } from './src/services/api-docs';
+app.use(createApiDocsRouter());
+
 import { setupErrorHandling } from './src/services/middleware';
 setupErrorHandling(app);
 

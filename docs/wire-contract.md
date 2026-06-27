@@ -36,3 +36,4 @@ PATCH /api/formation-filings/update
 
 - Success: `{ success: true, data }`
 - Error: `{ success: false, error: string }`
+- Health: `{ success: true, data: { status: 'ok', message, timestamp, environment } }`
