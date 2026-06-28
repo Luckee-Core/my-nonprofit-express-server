@@ -33,6 +33,15 @@ app.use('/api/formation-documents', protectedApi, createFormationDocumentsRouter
 import { createFormationFilingsRouter } from './src/services/formation-filings/router';
 app.use('/api/formation-filings', protectedApi, createFormationFilingsRouter());
 
+import { createFormationContextRouter } from './src/services/formation-context/router';
+app.use('/api/formation-context', protectedApi, createFormationContextRouter());
+
+import { createFormationStudioRouter } from './src/services/formation-studio/router';
+app.use('/api/formation-studio', protectedApi, createFormationStudioRouter());
+
+import { createFormationAiPromptsRouter } from './src/services/formation-ai-prompts/router';
+app.use('/api/formation-ai-prompts', protectedApi, createFormationAiPromptsRouter());
+
 import { createApiDocsRouter } from './src/services/api-docs';
 app.use(createApiDocsRouter());
 
@@ -46,7 +55,7 @@ void (async () => {
   const supabase = getManagedSupabaseClient();
   if (!supabase) {
     console.error(
-      '❌ SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required — run docs/formation-postgres-schema.sql first.',
+      '❌ SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required — run docs/supabase-setup.sql first.',
     );
     process.exit(1);
   }

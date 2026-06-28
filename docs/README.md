@@ -14,15 +14,17 @@ Human-readable guides for this repo. SQL migrations and the web↔API wire contr
 | [04 – Database and schema](./04-database-and-schema.md) | Tables, relationships, seeds, SQL runbook |
 | [05 – Setup and local development](./05-setup-and-local-development.md) | Supabase, `.env`, running with the console, troubleshooting |
 | [06 – AI document generation](./06-ai-document-generation.md) | Prompt flows, ledger tables, generate endpoint behavior |
+| [migrations/002-universal-workspace.sql](./migrations/002-universal-workspace.sql) | Upgrade existing DBs: facts, studio ledgers, 14 checklist steps |
 
 ## Reference
 
 | File | Purpose |
 |------|---------|
+| **[supabase-setup.sql](./supabase-setup.sql)** | **Run this one file** in Supabase SQL Editor |
 | [wire-contract.md](./wire-contract.md) | HTTP routes, response shape, ports (pair with console `docs/wire-contract.md`) |
-| [formation-postgres-schema.sql](./formation-postgres-schema.sql) | Canonical DDL + PA checklist seed |
-| [formation-ai-prompts-v1.sql](./formation-ai-prompts-v1.sql) | AI system prompt seeds |
-| [supabase-error-log-schema.sql](./supabase-error-log-schema.sql) | Optional error persistence tables |
+| [formation-postgres-schema.sql](./formation-postgres-schema.sql) | Part 1 only (legacy split) |
+| [formation-ai-prompts-v1.sql](./formation-ai-prompts-v1.sql) | Part 2 only (legacy split) |
+| [supabase-error-log-schema.sql](./supabase-error-log-schema.sql) | Part 3 only (legacy split) |
 
 ## Architecture decisions (ADRs)
 

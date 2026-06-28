@@ -1,4 +1,5 @@
--- Formation AI prompt seeds (v1) — run after formation-postgres-schema.sql
+-- Included in docs/supabase-setup.sql — run that file instead for one-shot setup.
+-- Formation AI prompt seeds (v1)
 
 UPDATE formation_ai_flow_prompt
 SET is_active = false

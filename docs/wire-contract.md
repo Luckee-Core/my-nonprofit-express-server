@@ -30,6 +30,18 @@ PATCH /api/formation-documents/update
 
 GET  /api/formation-filings/list-for-case?formationCaseId=
 PATCH /api/formation-filings/update
+
+GET  /api/formation-context/list?formation_case_id=
+POST /api/formation-context/upsert-fact
+DELETE /api/formation-context/fact/:id
+
+GET  /api/formation-studio/:domain/ledger?formation_case_id=
+POST /api/formation-studio/:domain/message
+POST /api/formation-studio/:domain/apply
+
+GET  /api/formation-ai-prompts/list
+GET  /api/formation-ai-prompts/:id
+POST /api/formation-ai-prompts/create-version
 ```
 
 ## Response shape

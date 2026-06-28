@@ -10,12 +10,8 @@
 ## Step 1 — Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor** and run, in order:
-   - [formation-postgres-schema.sql](./formation-postgres-schema.sql)
-   - [formation-ai-prompts-v1.sql](./formation-ai-prompts-v1.sql)
+2. Open **SQL Editor** and run **[supabase-setup.sql](./supabase-setup.sql)** (one file).
 3. Confirm tables exist (e.g. `formation_cases`, `formation_checklist_steps` with 12 rows).
-
-Optional: [supabase-error-log-schema.sql](./supabase-error-log-schema.sql)
 
 ## Step 2 — Express environment
 
@@ -93,7 +89,7 @@ For local dev, leave the secret **unset** on both sides.
 | `setup/status` → `supabase: error` | SQL not run, wrong project URL/key, or table missing |
 | `supabase: ok`, `anthropic: missing` | No `ANTHROPIC_API_KEY` — CRUD works; generate will 500 |
 | Console “Empty response” / network error | Express not running on 3080, or rewrite target wrong |
-| Generate returns prompt not found | Run `formation-ai-prompts-v1.sql` |
+| Generate returns prompt not found | Run `docs/supabase-setup.sql` (includes AI prompts) |
 | CORS errors | Should not happen with Next rewrites; browser should call same-origin `/api/*` |
 
 ## Production notes (brief)

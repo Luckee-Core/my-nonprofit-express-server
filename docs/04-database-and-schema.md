@@ -2,17 +2,17 @@
 
 All persistence lives in **the operator’s Supabase project**. Express uses the **service role** key server-side only.
 
-## SQL runbook (order matters)
+## SQL runbook
 
 Run in the Supabase SQL Editor:
 
-| Order | File | Purpose |
-|-------|------|---------|
-| 1 | [formation-postgres-schema.sql](./formation-postgres-schema.sql) | Tables, indexes, PA checklist seed, filing types |
-| 2 | [formation-ai-prompts-v1.sql](./formation-ai-prompts-v1.sql) | Active AI system prompts |
-| 3 | [supabase-error-log-schema.sql](./supabase-error-log-schema.sql) | Optional `thunk_errors` / `api_errors` |
+| File | Purpose |
+|------|---------|
+| **[supabase-setup.sql](./supabase-setup.sql)** | **All-in-one** — tables, PA checklist seed, AI prompts, error logs |
 
-Re-running (1) is mostly idempotent (`CREATE TABLE IF NOT EXISTS`, checklist `ON CONFLICT DO UPDATE`). Re-running (2) deactivates old prompt versions and upserts v1 rows.
+Safe to re-run (`CREATE TABLE IF NOT EXISTS`, checklist `ON CONFLICT DO UPDATE`, prompt upserts).
+
+Legacy split files (same content, run in order if you prefer): `formation-postgres-schema.sql` → `formation-ai-prompts-v1.sql` → `supabase-error-log-schema.sql`
 
 ## Entity relationship (conceptual)
 

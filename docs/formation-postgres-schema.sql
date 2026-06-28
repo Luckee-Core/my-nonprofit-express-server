@@ -1,7 +1,8 @@
+-- Included in docs/supabase-setup.sql — run that file instead for one-shot setup.
 -- =============================================================================
 -- My Nonprofit Formation — PostgreSQL schema (PA / Philadelphia v1)
 -- =============================================================================
--- Run in your Supabase SQL Editor before starting the Express server.
+-- Legacy split: Part 1 of 3. Prefer docs/supabase-setup.sql (all-in-one).
 -- =============================================================================
 
 -- ---------------------------------------------------------------------------

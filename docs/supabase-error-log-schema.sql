@@ -1,4 +1,5 @@
--- Typed error tables — optional. Run after formation-postgres-schema.sql.
+-- Included in docs/supabase-setup.sql — run that file instead for one-shot setup.
+-- Typed error tables
 
 CREATE TABLE IF NOT EXISTS thunk_errors (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

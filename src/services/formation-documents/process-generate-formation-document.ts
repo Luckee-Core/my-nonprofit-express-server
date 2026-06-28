@@ -52,7 +52,7 @@ export const processGenerateFormationDocument = async (
 
   const promptRow = await getActiveFormationAiFlowPrompt(supabase, flow);
   if (!promptRow) {
-    throw new Error(`No active AI prompt found for flow "${flow}". Run formation-ai-prompts-v1.sql.`);
+    throw new Error(`No active AI prompt found for flow "${flow}". Run docs/supabase-setup.sql.`);
   }
 
   const [boardMembers, officers, existingDocuments] = await Promise.all([

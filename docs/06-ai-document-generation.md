@@ -12,7 +12,7 @@ Mapping: `src/constants/formation-document-flows.ts`
 
 | Document type | `flow` value | Seed in |
 |---------------|--------------|---------|
-| `mission_draft` | `formation_mission_draft` | formation-ai-prompts-v1.sql |
+| `mission_draft` | `formation_mission_draft` | supabase-setup.sql (Part 2) |
 | `articles` | `formation_articles_draft` | same |
 | `bylaws` | `formation_bylaws_draft` | same |
 | `conflict_of_interest` | `formation_conflict_policy_draft` | same |

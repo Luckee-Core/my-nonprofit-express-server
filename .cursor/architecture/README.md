@@ -13,6 +13,7 @@ ADRs for **express-server-template** and apps created from it.
 7. [007 – Starter template layout](./007-starter-template-layout.md) — Shipped `src/services/` tree.
 8. [008 – Formation API and data layer](./008-formation-api-and-data-layer.md) — `/api/formation-*` routes and CRUD.
 9. [009 – Formation AI document generation](./009-formation-ai-document-generation.md) — Anthropic drafts and ledger.
+10. [010 – Formation workspace APIs](./010-formation-workspace-apis.md) — Context facts, AI studios, prompt admin.
 
 ## How to use
 

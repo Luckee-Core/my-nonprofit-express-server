@@ -27,11 +27,11 @@ npm install
 npm run dev
 ```
 
-Run SQL in **your** Supabase project (in order):
+Run SQL in **your** Supabase project — **one file**:
 
-1. `docs/formation-postgres-schema.sql`
-2. `docs/formation-ai-prompts-v1.sql`
-3. `docs/supabase-error-log-schema.sql` (optional)
+**[`docs/supabase-setup.sql`](./docs/supabase-setup.sql)** (schema + checklist seed + AI prompts + error logs)
+
+Split files (same content): `formation-postgres-schema.sql`, `formation-ai-prompts-v1.sql`, `supabase-error-log-schema.sql`
 
 Default listen: **http://127.0.0.1:3080**
 
