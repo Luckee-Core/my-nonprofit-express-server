@@ -392,7 +392,9 @@ VALUES
   ('programs', 'Programs', 'What the nonprofit does day to day.', 2),
   ('community', 'Community', 'Who you serve and where.', 3),
   ('governance', 'Governance', 'Board, leadership, and structure notes.', 4),
-  ('constraints', 'Constraints', 'Budget, timeline, and legal boundaries.', 5)
+  ('constraints', 'Constraints', 'Budget, timeline, and legal boundaries.', 5),
+  ('goals', 'Goals', 'Near-term outcomes and success criteria.', 6),
+  ('future', 'Future', 'Longer-term vision, growth, and sustainability.', 7)
 ON CONFLICT (section_key) DO UPDATE
 SET label = EXCLUDED.label, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order;
 
@@ -640,3 +642,11 @@ CREATE TABLE IF NOT EXISTS api_errors (
 );
 
 CREATE INDEX IF NOT EXISTS api_errors_created_at_idx ON api_errors (created_at DESC);
+
+-- =============================================================================
+-- ALSO RUN (greenfield), in order:
+--   docs/migrations/003-ai-prompts-field-generate-and-exchange-registry.sql
+--     → ai_prompts, 11 field-generate three-table ledgers, exchange_table_registry
+--   docs/migrations/004-seed-philly-nonprofits-facts-and-prompts.sql
+--     → Philly Nonprofits formation case + facts + v2 field prompts
+-- =============================================================================

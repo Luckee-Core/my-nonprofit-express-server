@@ -1,7 +1,8 @@
 import express from 'express';
 import dotenv from 'dotenv';
 
-dotenv.config();
+// Prefer .env over a shell-exported PORT (e.g. PORT=3001 from another project).
+dotenv.config({ override: true });
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3080;
@@ -41,6 +42,15 @@ app.use('/api/formation-studio', protectedApi, createFormationStudioRouter());
 
 import { createFormationAiPromptsRouter } from './src/services/formation-ai-prompts/router';
 app.use('/api/formation-ai-prompts', protectedApi, createFormationAiPromptsRouter());
+
+import { createAiPromptsRouter } from './src/services/ai-prompts/router';
+app.use('/api/ai-prompts', protectedApi, createAiPromptsRouter());
+
+import { createFormationCaseFieldsRouter } from './src/services/formation-case-fields/router';
+app.use('/api/formation-case-fields', protectedApi, createFormationCaseFieldsRouter());
+
+import { createExchangeRegistryRouter } from './src/services/exchange-registry/router';
+app.use('/api/data/exchange-registry', protectedApi, createExchangeRegistryRouter());
 
 import { createApiDocsRouter } from './src/services/api-docs';
 app.use(createApiDocsRouter());

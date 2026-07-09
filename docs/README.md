@@ -15,6 +15,7 @@ Human-readable guides for this repo. SQL migrations and the web↔API wire contr
 | [05 – Setup and local development](./05-setup-and-local-development.md) | Supabase, `.env`, running with the console, troubleshooting |
 | [06 – AI document generation](./06-ai-document-generation.md) | Prompt flows, ledger tables, generate endpoint behavior |
 | [migrations/002-universal-workspace.sql](./migrations/002-universal-workspace.sql) | Upgrade existing DBs: facts, studio ledgers, 14 checklist steps |
+| [migrations/003-ai-prompts-field-generate-and-exchange-registry.sql](./migrations/003-ai-prompts-field-generate-and-exchange-registry.sql) | `ai_prompts`, goals/future sections, 11 field-generate triplets, `exchange_table_registry` |
 
 ## Reference
 

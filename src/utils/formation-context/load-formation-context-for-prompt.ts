@@ -13,6 +13,10 @@ export type LoadFormationContextForPromptResult = {
   formatted: string;
 };
 
+export type LoadFormationContextForPromptOptions = {
+  sectionKeys?: readonly string[];
+};
+
 /** Formats section blocks into a prompt-ready markdown string. */
 export const formatFormationContextForPrompt = (
   blocks: FormationContextSectionBlock[],
@@ -33,15 +37,22 @@ export const formatFormationContextForPrompt = (
 
 /**
  * Loads formation context facts for a case and formats for AI prompt injection.
+ * Optional sectionKeys filters to curated sections (field Generate).
  */
 export const loadFormationContextForPrompt = async (
   supabase: SupabaseClient,
   formationCaseId: string,
+  options: LoadFormationContextForPromptOptions = {},
 ): Promise<LoadFormationContextForPromptResult> => {
   const [sections, facts] = await Promise.all([
     listFormationContextSections(supabase),
     listFormationContextFactsForCase(supabase, formationCaseId),
   ]);
+
+  const allowed = options.sectionKeys ? new Set(options.sectionKeys) : null;
+  const filteredSections = allowed
+    ? sections.filter((section) => allowed.has(section.section_key))
+    : sections;
 
   const factsBySectionId = new Map<string, Array<{ factKey: string; factValue: string }>>();
   for (const fact of facts) {
@@ -50,7 +61,7 @@ export const loadFormationContextForPrompt = async (
     factsBySectionId.set(fact.section_id, list);
   }
 
-  const blocks: FormationContextSectionBlock[] = sections.map((section) => ({
+  const blocks: FormationContextSectionBlock[] = filteredSections.map((section) => ({
     sectionKey: section.section_key,
     label: section.label,
     facts: factsBySectionId.get(section.id) ?? [],

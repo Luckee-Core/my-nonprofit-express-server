@@ -32,7 +32,7 @@ export const startServer = (app: Express, config: ServerConfig): void => {
   const { port, environment } = config;
   const host = resolveListenHost(config.host);
 
-  app.listen(port, host, () => {
+  const server = app.listen(port, host, () => {
     console.log('');
     console.log('='.repeat(50));
     console.log('🚀 My Nonprofit — Express Server');
@@ -44,5 +44,16 @@ export const startServer = (app: Express, config: ServerConfig): void => {
     console.log(`Setup: http://127.0.0.1:${port}/api/setup/status`);
     console.log('='.repeat(50));
     console.log('');
+  });
+
+  server.on('error', (err: NodeJS.ErrnoException) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(
+        `❌ Port ${port} is already in use. Set PORT=3080 in .env (console rewrites to 3080 by default).`,
+      );
+    } else {
+      console.error('❌ Server listen error:', err.message);
+    }
+    process.exit(1);
   });
 };
